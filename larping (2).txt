@@ -1,0 +1,2530 @@
+Color3.fromHSV(L.b[1], L.b[2], L.b[3]);
+return I:Lerp(f, U);
+end;
+local function L(U)
+t.Color = ColorSequence.new(U);
+D.BackgroundTransparency = 1- F;
+W[6][W[5]].flags[o] = U;
+W[6][W[5]].alpha[o] = F;
+if G then
+    task.spawn(G, U, F);
+end;
+end;
+local function t()
+if J then
+    return;
+end;
+J = if B then {color = function (G)
+    return G;
+end,
+push = function (G)
+    B.step(G, _);
+end,
+cs = {mode = "gradient"}}
+else
+{color = function (G)
+    local D = r;
+    return _(D, G);
+end,
+push = L, cs = r};
+local G = W[6][W[5]].color_anims;
+if G then
+else
+    G = {};
+    W[6][W[5]].color_anims = G;
+end;
+table.insert(G, J);
+if not (W[6][W[5]].color_anim_loop) then
+    W[6][W[5]].color_anim_loop = true;
+    local G = 0;
+    w[6](game:GetService("RunService").Heartbeat):Connect(function (D)
+        G += D;
+        if G < 0.033 then
+            return;
+        end;
+        G = 0;
+        local G, _ = os.clock(), W[6][W[5]].color_anims;
+        for L = #_, 1, - 1 do
+            D = _[L];
+            if D.dead then
+                table.remove(_, L);
+            elseif D.cs.mode ~= "None" then
+                D.push(D.color(G));
+            end;
+        end;
+    end);
+end;
+end;
+local function G(D)
+D = if D ~= "Sawtooth" then if D ~= "Triangle" then if D ~= "Sine" then if D ~= "Rainbow" then "None" else D else D else D else D;
+local _ = r.mode;
+r.mode = D;
+if D ~= "None" then
+    local L = r;
+    L.t0 = os.clock();
+    t();
+    if B then
+        B.begin();
+    end;
+    if D == "Rainbow" then
+        r.target = "main";
+    end;
+else
+    r.target = "main";
+    if _ ~= "None" then
+        if B then
+            B.restore();
+        else
+            v();
+        end;
+    end;
+end;
+g();
+if P then
+    P();
+end;
+if s then
+    s();
+end;
+end;
+if z then
+V(M .. "_anim", "", function (D)
+    if B then
+        local M = {};
+        if type(D) == "string" then
+            for _ in D:gmatch("[^;]+") do
+                local L, U, I, p, f = _:match("^(%d+):(%a+),(%d+),(%x+),(%x+)$");
+                if L then
+                    local function h(C)
+                        local S = tonumber(C, 16) or 0;
+                        return {Color3.fromRGB(math.floor(S / 65536) % 256, math.floor(S / 256) % 256, S % 256):ToHSV()};
+                    end;
+                    _ = e(0, 0, 0);
+                    _.mode = (U == "Sawtooth" or U == "Triangle" or U == "Sine" or U == "Rainbow") and U or "None";
+                    _.speed = w[8][6][w[8][5]](tonumber(I) or 30, 1, 100);
+                    _.a, _.b = h(p), h(f);
+                    M[tonumber(L)] = _;
+                end;
+            end;
+        end;
+        t();
+        B.load(M);
+        r = B.cur(K, Y, O);
+        if P then
+            P();
+        end;
+        return;
+    end;
+    if type(D) ~= "string" then
+        G("None");
+        return;
+    elseif D == "" then
+        G("None");
+        return;
+    end;
+    local t, M, e, _ = D:match("^(%a+),(%d+),(%x+),(%x+)$");
+    if not (t) then
+        G("None");
+        return;
+    end;
+    local function L(U)
+        local I = tonumber(U, 16) or 0;
+        return {Color3.fromRGB(math.floor(I / 65536) % 256, math.floor(I / 256) % 256, I % 256):ToHSV()};
+    end;
+    D = r;
+    D.speed = w[8][6][w[8][5]](tonumber(M) or 30, 1, 100);
+    local D, M, U, I = r, r, L(e), L(_);
+    D.a = U;
+    M.b = I;
+    G(t);
+end);
+end;
+j.Destroying:Connect(function ()
+if J then
+    J.dead = true;
+end;
+end);
+local t = true;
+if B then
+B.on_select = function ()
+    r = B.cur(K, Y, O);
+    if P then
+        P();
+    end;
+    if s then
+        s();
+    end;
+end;
+B.changed = function ()
+    g();
+end;
+end;
+j.MouseButton1Click:Connect(function ()
+w[9](j, Vector2.new(196, 232+ (c and c.height or 0)), function (D, M)
+    local B, e, J = 176, 10, D;
+    if c then
+        c.build(D, M, 25);
+    end;
+    local _ = 104;
+    D = 32+ (c and c.height or 0);
+    local function L()
+        if r.target == "start" then
+            local U, I, p = r.a[1], r.a[2], r.a;
+            return U, I, p[3];
+        elseif r.target == "end" then
+            local U, I, p = r.b[1], r.b[2], r.b;
+            return U, I, p[3];
+        end;
+        local U, I, p = K, Y, O;
+        return U, I, p;
+    end;
+    local function U(I, p, f)
+        if r.target == "main" then
+            K, Y, O = I, p, f;
+            v();
+        else
+            local h = r.target == "start" and r.a or r.b;
+            h[1] = I;
+            h[2] = p;
+            h[3] = f;
+            r.edited = true;
+            g();
+            if s then
+                s();
+            end;
+            if P then
+                P();
+            end;
+        end;
+    end;
+    local function I(p)
+        F = w[8][6][w[8][5]](p, 0, 1);
+        if r.target == "main" then
+            v();
+        else
+            W[6][W[5]].alpha[o] = F;
+            if s then
+                s();
+            end;
+        end;
+    end;
+    local v, p;
+    if t then
+        v = Q[6][Q[5]]("TextLabel", {Position = UDim2.fromOffset(e, 6), Size = UDim2.fromOffset(150, 20), Text = d or "Colour", TextSize = 14, FontFace = w[10](true), TextColor3 = Z[6][Z[5]].text_bright, TextXAlignment = Enum.TextXAlignment.Left, TextTruncate = Enum.TextTruncate.AtEnd, Parent = J});
+        p = v;
+    else
+        p = v;
+    end;
+    local v = Q[6][Q[5]]("Frame", {Position = UDim2.fromOffset(e, D), Size = UDim2.fromOffset(B, _), BackgroundColor3 = Z[6][Z[5]].ctrl_border, Parent = J}, {R[6][R[5]](6)});
+    local f = Q[6][Q[5]]("CanvasGroup", {Position = UDim2.fromOffset(1, 1), Size = UDim2.new(1, - 2, 1, - 2), BackgroundColor3 = Color3.fromHSV(K, 1, 1), Parent = v}, {R[6][R[5]](5)});
+    local h, C, S = Q[6][Q[5]]("Frame", {Size = UDim2.fromScale(1, 1), BackgroundColor3 = w[11](255), Parent = f}), Q[6][Q[5]], {};
+    S.Transparency, S.Parent = NumberSequence.new(0, 1), h;
+    C("UIGradient", S);
+    h, C, S = Q[6][Q[5]]("Frame", {Size = UDim2.fromScale(1, 1), BackgroundColor3 = w[11](0), Parent = f}), Q[6][Q[5]], {Rotation = 90};
+    S.Transparency, S.Parent = NumberSequence.new(1, 0), h;
+    C("UIGradient", S);
+    local T, b = Q[6][Q[5]]("TextButton", {Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, Text = "", ZIndex = 3, Parent = v}), Q[6][Q[5]]("Frame", {AnchorPoint = Vector2.new(0.5, 0.5), Size = UDim2.fromOffset(12, 12), BackgroundTransparency = 1, ZIndex = 5, Parent = v}, {R[6][R[5]](6)});
+    h, v = Q[6][Q[5]], {Color = w[11](255), Thickness = 2};
+    v.ApplyStrokeMode, v.Parent = Enum.ApplyStrokeMode.Border, b;
+    h("UIStroke", v);
+    Q[6][Q[5]]("UIStroke", {Color = w[11](0), Thickness = 1, Transparency = 0.6, ApplyStrokeMode = Enum.ApplyStrokeMode.Border, Parent = Q[6][Q[5]]("Frame", {AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromOffset(16, 16), BackgroundTransparency = 1, Parent = b}, {R[6][R[5]](8)})});
+    local function h(q)
+        local X = Q[6][Q[5]]("TextButton", {Position = UDim2.fromOffset(e, q), Size = UDim2.fromOffset(B, 10), BackgroundTransparency = 1, Text = "", Parent = J});
+        q = Q[6][Q[5]]("Frame", {Size = UDim2.fromScale(1, 1), BackgroundColor3 = Z[6][Z[5]].ctrl_border, Parent = X}, {R[6][R[5]](6)});
+        local u, a, y, i = Q[6][Q[5]]("CanvasGroup", {Position = UDim2.fromOffset(1, 1), Size = UDim2.new(1, - 2, 1, - 2), BackgroundColor3 = w[11](255), Parent = q}, {R[6][R[5]](5)}), Q[6][Q[5]]("Frame", {AnchorPoint = Vector2.new(0.5, 0.5), Size = UDim2.fromOffset(6, 14), BackgroundColor3 = w[11](255), ZIndex = 5, Parent = X}, {R[6][R[5]](3)}), Q[6][Q[5]], {Color = w[11](0), Thickness = 1, Transparency = 0.45};
+        i.ApplyStrokeMode, i.Parent = Enum.ApplyStrokeMode.Border, a;
+        y("UIStroke", i);
+        return X, u, a;
+    end;
+    local function q(X, u)
+        X.Position = UDim2.new(0, 3+ u * (B - 6), 0.5, 0);
+    end;
+    local function X(u)
+        local a, y = math.max(u.AbsoluteSize.X / B, 0.01), w[8][6][w[8][5]];
+        local i = (w[12][6][w[12][5]]().X - u.AbsolutePosition.X - 3 * a) / (u.AbsoluteSize.X - 6 * a);
+        return y(i, 0, 1);
+    end;
+    local u, a, y = h(D + _ + 8);
+    C = {};
+    for i = 0, 6, 1 do
+        table.insert(C, ColorSequenceKeypoint.new(i / 6, Color3.fromHSV(i == 6 and 0 or i / 6, 1, 1)));
+    end;
+    S, v = Q[6][Q[5]], {};
+    v.Color, v.Parent = ColorSequence.new(C), a;
+    S("UIGradient", v);
+    local S, a, i = h(D + _ + 24);
+    a.BackgroundColor3 = Z[6][Z[5]].track_bot;
+    h = 30;
+    for n = 0, 59, 1 do
+        C, v = n % h, math.floor(n / h);
+        if (C + v) % 2 == 0 then
+            Q[6][Q[5]]("Frame", {Position = UDim2.fromOffset(C * 6, v * 6), Size = UDim2.fromOffset(6, 6), BackgroundColor3 = Z[6][Z[5]].track_top, BorderSizePixel = 0, Parent = a});
+        end;
+    end;
+    local C, n, m9 = Q[6][Q[5]]("Frame", {Size = UDim2.fromScale(1, 1), BackgroundColor3 = w[11](255), ZIndex = 2, Parent = a}), Q[6][Q[5]], {};
+    m9.Transparency, m9.Parent = NumberSequence.new(1, 0), C;
+    n("UIGradient", m9);
+    h = D + _ + 40;
+    local function D(a, n, m9)
+        local w9, w9 = E({parent = J, pos = UDim2.fromOffset(a, m9), size = UDim2.fromOffset(n, 22), radius = 6, top = Z[6][Z[5]].val_top, bot = Z[6][Z[5]].val_bot, border = Z[6][Z[5]].val_border});
+        m9, a = Q[6][Q[5]], {Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, TextSize = 12, TextColor3 = Z[6][Z[5]].text_on, TextXAlignment = Enum.TextXAlignment.Center, ClearTextOnFocus = false, Text = "", Parent = w9};
+        return m9("TextBox", a);
+    end;
+    local function a(n, m9)
+        Q[6][Q[5]]("TextLabel", {Position = UDim2.fromOffset(e, m9), Size = UDim2.fromOffset(30, 22), Text = n, TextSize = 12, TextColor3 = Z[6][Z[5]].text_off, TextXAlignment = Enum.TextXAlignment.Left, Parent = J});
+    end;
+    a("Hex", h);
+    local e = D(44, 142, h);
+    a("RGB", h + 26);
+    local a, n = 32.5, {};
+    for m9 = 1, 4, 1 do
+        n[m9] = D(44+ (m9 - 1) * 36.5, a, h + 26);
+    end;
+    function s()
+        local D, h, a = L();
+        local m9 = Color3.fromHSV(D, h, a);
+        f.BackgroundColor3 = Color3.fromHSV(D, 1, 1);
+        b.Position = UDim2.fromOffset(1+ h * (B - 2), 1+ (1- a) * (_ - 2));
+        q(y, D);
+        q(i, F);
+        C.BackgroundColor3 = m9;
+        D = math.floor(F * 255+0.5);
+        if not (e:IsFocused()) then
+            e.Text = "#" .. N(m9) .. string.format("%02X", D);
+        end;
+        h = {math.floor(m9.R * 255+0.5), math.floor(m9.G * 255+0.5), math.floor(m9.B * 255+0.5), D};
+        for D = 1, 4, 1 do
+            if not (n[D]:IsFocused()) then
+                n[D].Text = tostring(h[D]);
+            end;
+        end;
+        if p then
+            h, a = d or "Colour", r.target == "start" and "  (Start)" or r.target == "end" and "  (End)";
+            p.Text = h .. (a or "");
+        end;
+    end;
+    s();
+    local d;
+    local function D()
+        local B, N, _, p = w[12][6][w[12][5]](), L();
+        if d == "square" then
+            _ = w[8][6][w[8][5]]((B.X - f.AbsolutePosition.X) / f.AbsoluteSize.X, 0, 1);
+            U(N, _, 1- w[8][6][w[8][5]]((B.Y - f.AbsolutePosition.Y) / f.AbsoluteSize.Y, 0, 1));
+        elseif d == "hue" then
+            U(math.min(X(u), 0.999), _, p);
+        elseif d == "alpha" then
+            I(X(S));
+        end;
+    end;
+    T.MouseButton1Down:Connect(function ()
+        d = "square";
+        D();
+    end);
+    u.MouseButton1Down:Connect(function ()
+        d = "hue";
+        D();
+    end);
+    S.MouseButton1Down:Connect(function ()
+        d = "alpha";
+        D();
+    end);
+    M(w[13].InputChanged:Connect(function (B)
+        if B.UserInputType == Enum.UserInputType.MouseMovement then
+            D();
+        elseif B.UserInputType == Enum.UserInputType.Touch then
+            D();
+        end;
+    end));
+    M(w[13].InputEnded:Connect(function (D)
+        if D.UserInputType == Enum.UserInputType.MouseButton1 then
+            d = nil;
+        elseif D.UserInputType == Enum.UserInputType.Touch then
+            d = nil;
+        end;
+    end));
+    local function d(D, B, N, _)
+        local p = Color3.fromRGB(w[8][6][w[8][5]](D, 0, 255), w[8][6][w[8][5]](B, 0, 255), w[8][6][w[8][5]](N, 0, 255));
+        N, D, B = p:ToHSV();
+        p = L();
+        U(if D < 0.001 then p else if B < 0.001 then p else N, D, B);
+        if _ then
+            I(w[8][6][w[8][5]](_, 0, 255) / 255);
+        end;
+    end;
+    e.FocusLost:Connect(function ()
+        local D = e.Text:gsub("#", "");
+        local B = (#D == 6 or #D == 8) and tonumber(D, 16);
+        if B then
+            if #D == 8 then
+                d(math.floor(B / 16777216) % 256, math.floor(B / 65536) % 256, math.floor(B / 256) % 256, B % 256);
+            else
+                d(math.floor(B / 65536), math.floor(B / 256) % 256, B % 256);
+            end;
+        end;
+        s();
+    end);
+    for D = 1, 4, 1 do
+        n[D].FocusLost:Connect(function ()
+            local D = {};
+            for B = 1, 4, 1 do
+                D[B] = tonumber(n[B].Text);
+            end;
+            if D[1] then
+                if D[2] then
+                    if D[3] then
+                        d(D[1], D[2], D[3], D[4]);
+                    end;
+                end;
+            end;
+            s();
+        end);
+    end;
+    local d, D, B;
+    local function e()
+        if not (d) then
+            return;
+        end;
+        local N = d;
+        d, D = nil, nil;
+        if w[14][6][w[14][5]] then
+            w[14][6][w[14][5]].sub = nil;
+        end;
+        pcall(function ()
+            N.Interactable = false;
+        end);
+        w[15][6][w[15][5]](N, {GroupTransparency = 1}, 0.1);
+        task.delay(0.12, function ()
+            N:Destroy();
+        end);
+        if B then
+            w[15][6][w[15][5]](B, {Rotation = 0}, 0.14);
+        end;
+    end;
+    local function N(_, L, U, I)
+        if d then
+            if D == _ then
+                e();
+                return;
+            end;
+        end;
+        e();
+        local p, f, h = _.AbsolutePosition, _.AbsoluteSize, w[16][6][w[16][5]] and w[16][6][w[16][5]].Parent and _:IsDescendantOf(w[16][6][w[16][5]].Parent) and w[16][6][w[16][5]].Scale or 1;
+        local C, S, T = Vector2.new(f.X / h, L), w[17][6][w[17][5]].AbsolutePosition, w[17][6][w[17][5]].AbsoluteSize;
+        local L, b, q = w[8][6][w[8][5]](p.X - S.X, 4, T.X - C.X * h - 4), p.Y - S.Y + f.Y + 2 * h, - 5;
+        if b + C.Y * h > T.Y - 4 then
+            b, q = p.Y - S.Y - C.Y * h - 2 * h, 5;
+        else
+        end;
+        p, T = E({class = "CanvasGroup", parent = w[17][6][w[17][5]], pos = UDim2.fromOffset(L, b + q), size = UDim2.fromOffset(C.X, C.Y), radius = 8, top = Z[6][Z[5]].ctrl_top, bot = Z[6][Z[5]].ctrl_bot, border = Z[6][Z[5]].dd_edge});
+        p.ZIndex = 62;
+        p.GroupTransparency = 1;
+        if h ~= 1 then
+            Q[6][Q[5]]("UIScale", {Scale = h, Parent = p});
+        end;
+        d, D, B = p, _, I;
+        if w[14][6][w[14][5]] then
+            w[14][6][w[14][5]].sub = p;
+        end;
+        U(T);
+        S = C.Y;
+        f = math.floor(S * 0.65);
+        p.Size = UDim2.fromOffset(C.X, f);
+        if q > 0 then
+            p.Position = UDim2.fromOffset(L, b + q + (S - f) * h);
+        end;
+        f, h = w[15][6][w[15][5]], {GroupTransparency = 0, Position = UDim2.fromOffset(L, b)};
+        h.Size = UDim2.fromOffset(C.X, S);
+        f(p, h, 0.18);
+        if I then
+            w[15][6][w[15][5]](I, {Rotation = 180}, 0.14);
+        end;
+    end;
+    local function D()
+        e();
+        if not (H) then
+            return;
+        end;
+        local B = H;
+        H, P = nil, nil;
+        if w[14][6][w[14][5]] then
+            w[14][6][w[14][5]].aux = nil;
+        end;
+        pcall(function ()
+            B.Interactable = false;
+        end);
+        w[15][6][w[15][5]](B, {GroupTransparency = 1}, 0.1);
+        task.delay(0.12, function ()
+            B:Destroy();
+        end);
+    end;
+    w[14][6][w[14][5]].on_close = function ()
+        D();
+        s = nil;
+    end;
+    local function B()
+        local _ = H and Z[6][Z[5]].acc_top or Z[6][Z[5]].icon_dim;
+        return _;
+    end;
+    local _;
+    local function L()
+        if H then
+            return;
+        elseif w[14][6][w[14][5]] then
+            if w[14][6][w[14][5]].owner ~= j then
+                return;
+            end;
+        else
+            return;
+        end;
+        local U, I, p, f, h = 196, w[16][6][w[16][5]] and w[16][6][w[16][5]].Parent and j:IsDescendantOf(w[16][6][w[16][5]].Parent) and w[16][6][w[16][5]].Scale or 1, w[14][6][w[14][5]].frame, w[17][6][w[17][5]].AbsolutePosition, w[17][6][w[17][5]].AbsoluteSize;
+        local C, S = p.AbsolutePosition.X - f.X, p.AbsolutePosition.Y - f.Y;
+        f = C + p.AbsoluteSize.X + 6 * I;
+        f = if f + U * I > h.X - 4 then C - U * I - 6 * I else f;
+        local p, h = E({class = "CanvasGroup", parent = w[17][6][w[17][5]], pos = UDim2.fromOffset(f, S - 5), size = UDim2.fromOffset(U, 97), radius = 8, top = Z[6][Z[5]].popup_top, bot = Z[6][Z[5]].popup_bot, border = Z[6][Z[5]].popup_border});
+        p.ZIndex = 60;
+        p.GroupTransparency = 1;
+        if I ~= 1 then
+            Q[6][Q[5]]("UIScale", {Scale = I, Parent = p});
+        end;
+        H = p;
+        w[14][6][w[14][5]].aux = p;
+        w[15][6][w[15][5]](p, {GroupTransparency = 0, Position = UDim2.fromOffset(f, S), Size = UDim2.fromOffset(U, 150)}, 0.18);
+        if _ then
+            w[18](_, Z[6][Z[5]].acc_top, 0.14);
+        end;
+        Q[6][Q[5]]("TextLabel", {Position = UDim2.fromOffset(10, 7), Size = UDim2.fromOffset(176, 20), Text = "Advanced", TextSize = 14, FontFace = w[10](true), TextColor3 = Z[6][Z[5]].text_bright, TextXAlignment = Enum.TextXAlignment.Left, Parent = h});
+        local function U(I, p)
+            local f = Q[6][Q[5]];
+            return f("TextLabel", {Position = UDim2.fromOffset(10, p), Size = UDim2.fromOffset(64, 26), Text = I, TextXAlignment = Enum.TextXAlignment.Left, TextTruncate = Enum.TextTruncate.AtEnd, Parent = h});
+        end;
+        local I, p = 78, 186;
+        U("Animation", 32);
+        local f, C = E({class = "TextButton", parent = h, pos = UDim2.fromOffset(I, 36), size = UDim2.fromOffset(108, 18), radius = 5, top = Z[6][Z[5]].ctrl_top, bot = Z[6][Z[5]].ctrl_bot, border = Z[6][Z[5]].dd_edge});
+        w[19](f, C, 4);
+        local S = Q[6][Q[5]]("TextLabel", {Position = UDim2.fromOffset(9, 0), Size = UDim2.new(1, - 34, 1, 0), Text = r.mode, TextXAlignment = Enum.TextXAlignment.Left, TextColor3 = Z[6][Z[5]].text_on, TextTruncate = Enum.TextTruncate.AtEnd, ZIndex = 4, Parent = C});
+        local T = w[20](C, "chevron-down", 11, Z[6][Z[5]].icon_dim);
+        T.AnchorPoint = Vector2.new(1, 0.5);
+        T.Position = UDim2.new(1, - 7, 0.5, 0);
+        T.ZIndex = 4;
+        U("Speed", 58);
+        local C, b = w[21][6][w[21][5]](h, 18, 7, nil, true);
+        C.AnchorPoint = Vector2.new(1, 0.5);
+        C.Position = UDim2.fromOffset(p, 71);
+        local q = E({parent = h, pos = UDim2.fromOffset(83, 68), size = UDim2.fromOffset(60, 6), radius = 3, top = Z[6][Z[5]].ctrl_top, bot = Z[6][Z[5]].track_bot});
+        local X = Q[6][Q[5]]("Frame", {Position = UDim2.fromOffset(0, 0), Size = UDim2.new(0, 0, 1, 0), BackgroundColor3 = w[11](255), ZIndex = 2, Parent = q}, {R[6][R[5]](3)});
+        table.insert(w[22], w[23][6][w[23][5]](X, Z[6][Z[5]].acc_top, Z[6][Z[5]].acc_bot));
+        local u = Q[6][Q[5]]("Frame", {AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.new(0, 0, 0.5, 0), Size = UDim2.fromOffset(10, 10), BackgroundColor3 = w[11](255), ZIndex = 4, Parent = q}, {R[6][R[5]](6)});
+        local a = Q[6][Q[5]]("TextButton", {Position = UDim2.fromOffset(79, 60), Size = UDim2.fromOffset(68, 22), BackgroundTransparency = 1, ZIndex = 5, Parent = h});
+        local function y()
+            local i = C.AbsoluteSize.Y / math.max(C.Size.Y.Offset, 1);
+            local n = i > 0 and C.AbsoluteSize.X / i or 36;
+            i = math.max(p - I - 5- n - 8, 20);
+            q.Size = UDim2.fromOffset(i, 6);
+            a.Size = UDim2.fromOffset(i + 8, 22);
+        end;
+        C:GetPropertyChangedSignal("AbsoluteSize"):Connect(y);
+        task.defer(y);
+        local I = {};
+        local function C(y, i, n)
+            U(y, i);
+            local U, y = E({class = "TextButton", parent = h, size = UDim2.fromOffset(18, 18), radius = 5, top = w[11](255), bot = w[11](255), border = Z[6][Z[5]].ctrl_border, fixed = true, pos = UDim2.fromOffset(p, i + 13), anchor = Vector2.new(1, 0.5)});
+            Q[6][Q[5]]("Frame", {Position = UDim2.fromOffset(1, 1), Size = UDim2.new(1, - 2, 1, - 2), BackgroundColor3 = Z[6][Z[5]].list_top, Parent = U}, {R[6][R[5]](3)});
+            y.ZIndex = 2;
+            I[n] = {outer = U, grad = y:FindFirstChildOfClass("UIGradient")};
+            U.MouseButton1Click:Connect(function ()
+                local E = r;
+                E.target = r.target == n and "main" or n;
+                if s then
+                    s();
+                end;
+                if P then
+                    P();
+                end;
+            end);
+        end;
+        C("Start", 84, "start");
+        C("End", 110, "end");
+        function P()
+            S.Text = r.mode;
+            local E, U, p = (r.speed - 1) / 99, w[15][6][w[15][5]], {};
+            p.Size = UDim2.new(E, 0, 1, 0);
+            U(X, p, 0.08);
+            p, U = w[15][6][w[15][5]], {};
+            U.Position = UDim2.new(E, 0, 0.5, 0);
+            p(u, U, 0.08);
+            if not (b:IsFocused()) then
+                b.Text = math.floor(r.speed + 0.5) .. "%";
+            end;
+            if I.start then
+                E, p = Color3.fromHSV(r.a[1], r.a[2], r.a[3]), Color3.fromHSV(r.b[1], r.b[2], r.b[3]);
+                I.start.grad.Color = ColorSequence.new(E);
+                I["end"].grad.Color = ColorSequence.new(p);
+                I.start.outer.BackgroundColor3 = r.target == "start" and Z[6][Z[5]].acc_top or Z[6][Z[5]].ctrl_border;
+                I["end"].outer.BackgroundColor3 = r.target == "end" and Z[6][Z[5]].acc_top or Z[6][Z[5]].ctrl_border;
+            end;
+        end;
+        P();
+        local function E(U)
+            if U ~= "None" then
+                if r.mode == "None" then
+                    if not (r.edited) then
+                        r.a = {K, Y, O};
+                        local I, p, h, C, S = r, {}, (K + 0.5) % 1, math.max(Y, 0.7), math.max;
+                        m:YI(p, 0, h, C, S(O, 0.85));
+                        I.b = p;
+                    end;
+                end;
+            end;
+            G(U);
+            if U ~= "None" then
+                if U ~= "Rainbow" then
+                    if r.target == "main" then
+                        r.target = "start";
+                    end;
+                end;
+            end;
+            if s then
+                s();
+            end;
+            if P then
+                P();
+            end;
+        end;
+        f.MouseButton1Click:Connect(function ()
+            N(f, #A * 30+8, function (G)
+                local N, U = Q[6][Q[5]]("ScrollingFrame", {Position = UDim2.fromOffset(4, 4), Size = UDim2.new(1, - 8, 1, - 8), BackgroundTransparency = 1, ScrollBarThickness = 0, ScrollBarImageColor3 = Z[6][Z[5]].scroll, AutomaticCanvasSize = Enum.AutomaticSize.Y, CanvasSize = UDim2.new(), Parent = G}, {Q[6][Q[5]]("UIListLayout", {SortOrder = Enum.SortOrder.LayoutOrder, Padding = UDim.new(0, 2)})}), ipairs;
+                for I, p in U(A) do
+                    local A, U = p == r.mode, Q[6][Q[5]];
+                    local h, C, S = {Size = UDim2.new(1, 0, 0, 28), BackgroundColor3 = w[11](255), BackgroundTransparency = A and 0.94 or 1, Text = p, TextXAlignment = Enum.TextXAlignment.Left, LayoutOrder = I, TextTruncate = Enum.TextTruncate.AtEnd, TextColor3 = A and Z[6][Z[5]].text_bright or Z[6][Z[5]].text, Parent = N}, {}, w[24](12, 0, 30, 0);
+                    m:YI(C, 0, S, R[6][R[5]](5));
+                    local N, X = U("TextButton", h, C), Q[6][Q[5]];
+                    U, I, h, S, C = {AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.new(1, 26, 0.5, 0), Size = UDim2.fromOffset(14, 14), BackgroundTransparency = 1, ZIndex = 6, Parent = N}, {}, R[6][R[5]](4), Q[6][Q[5]], {Color = Z[6][Z[5]].ctrl_border, Thickness = 1};
+                    m:YI(I, 0, h, S("UIStroke", C));
+                    h = X("Frame", U, I);
+                    C = Q[6][Q[5]]("Frame", {Size = UDim2.fromScale(1, 1), BackgroundColor3 = Z[6][Z[5]].acc_top, Visible = A, ZIndex = 7, Parent = h}, {R[6][R[5]](4)});
+                    G = w[20](C, "check", 10, w[11](15));
+                    G.AnchorPoint = Vector2.new(0.5, 0.5);
+                    G.Position = UDim2.fromScale(0.5, 0.5);
+                    G.ZIndex = 8;
+                    local function G()
+                        local U, I = w[15][6][w[15][5]], {BackgroundTransparency = 0.9};
+                        I.TextColor3 = Z[6][Z[5]].text_bright;
+                        U(N, I, 0.08);
+                    end;
+                    N.MouseEnter:Connect(G);
+                    local function G()
+                        w[15][6][w[15][5]](N, {BackgroundTransparency = A and 0.94 or 1, TextColor3 = A and Z[6][Z[5]].text_bright or Z[6][Z[5]].text}, 0.08);
+                    end;
+                    N.MouseLeave:Connect(G);
+                    local function G(A)
+                        if A.UserInputType ~= Enum.UserInputType.MouseButton1 then
+                            if A.UserInputType ~= Enum.UserInputType.Touch then
+                                return;
+                            end;
+                        end;
+                        e();
+                        E(p);
+                    end;
+                    N.InputBegan:Connect(G);
+                end;
+            end,
+            T);
+        end);
+        M(w[13].InputBegan:Connect(function (E)
+            local G = d and (E.UserInputType == Enum.UserInputType.MouseButton1 or E.UserInputType == Enum.UserInputType.Touch);
+            if G then
+                E = w[12][6][w[12][5]]();
+                if not (w[25](d, E)) then
+                    if not (w[25](f, E)) then
+                        e();
+                    end;
+                end;
+            end;
+        end));
+        local E;
+        local function G(d)
+            local e = r;
+            e.speed = w[8][6][w[8][5]](math.floor(d + 0.5), 1, 100);
+            g();
+            P();
+        end;
+        local function d()
+            local e = (w[12][6][w[12][5]]().X - q.AbsolutePosition.X - 1) / math.max(q.AbsoluteSize.X - 2, 1);
+            G(1+98.99 * w[8][6][w[8][5]](e, 0, 1));
+        end;
+        local function e(A)
+            local P, N = w[15][6][w[15][5]], {};
+            N.Size = A and UDim2.fromOffset(12, 12) or UDim2.fromOffset(10, 10);
+            P(u, N, 0.1);
+        end;
+        local function A()
+            e(true);
+        end;
+        a.MouseEnter:Connect(A);
+        a.MouseLeave:Connect(function ()
+            if not (E) then
+                e(false);
+            end;
+        end);
+        a.MouseButton1Down:Connect(function ()
+            if E then
+                E:Disconnect();
+            end;
+            E = w[26].RenderStepped:Connect(d);
+            e(true);
+            d();
+        end);
+        a.Destroying:Connect(function ()
+            if E then
+                E:Disconnect();
+                E = nil;
+            end;
+        end);
+        M(w[13].InputEnded:Connect(function (d)
+            if d.UserInputType == Enum.UserInputType.MouseButton1 or d.UserInputType == Enum.UserInputType.Touch then
+                if E then
+                    E:Disconnect();
+                    E = nil;
+                    e(false);
+                end;
+            end;
+        end));
+        b.Focused:Connect(function ()
+            b.Text = tostring(math.floor(r.speed + 0.5));
+        end);
+        b.FocusLost:Connect(function ()
+            local E = tonumber((b.Text:gsub(",", "."):match("-?%d*%.?%d+")));
+            if E then
+                G(E);
+            end;
+            b.Text = math.floor(r.speed + 0.5) .. "%";
+        end);
+    end;
+    if t and z then
+        v = Q[6][Q[5]]("TextButton", {Position = UDim2.fromOffset(164, 4), Size = UDim2.fromOffset(22, 22), BackgroundTransparency = 1, Text = "", ZIndex = 6, Parent = J});
+        _ = w[20](v, "settings", 16, Z[6][Z[5]].icon_dim, UDim2.fromOffset(3, 3));
+        v.MouseEnter:Connect(function ()
+            if not (H) then
+                w[18](_, Z[6][Z[5]].text_bright, 0.14);
+            end;
+        end);
+        local function E()
+            w[18](_, B(), 0.14);
+        end;
+        v.MouseLeave:Connect(E);
+        v.MouseButton1Click:Connect(function ()
+            if H then
+                D();
+                w[18](_, Z[6][Z[5]].icon_dim, 0.14);
+            else
+                L();
+            end;
+        end);
+    else
+    end;
+end);
+end);
+local function E()
+local t = {{"Copy Colour", function ()
+    local G, v, d = W[6][W[5]], {}, Color3.fromHSV(K, Y, O);
+    m:YI(v, 0, d, F, c and c.copy and c.copy() or nil);
+    G.color_clip = v;
+end},
+{"Paste Colour", function ()
+    local G = W[6][W[5]].color_clip;
+    if G then
+        if G[3] and c and c.paste then
+            c.paste(G[3], G[2]);
+        else
+            k(G[1], G[2]);
+        end;
+    end;
+end}};
+w[9](j, Vector2.new(150, #t * 26+10), function (G)
+    local v = ipairs;
+    for c, d in v(t) do
+        local t = d[1] == "Paste Colour" and W[6][W[5]].color_clip == nil;
+        local v, K = t and Z[6][Z[5]].text_off or Z[6][Z[5]].text, Q[6][Q[5]];
+        local Q, Y, O = {Position = UDim2.fromOffset(4, 4+ (c - 1) * 26), Size = UDim2.new(1, - 8, 0, 26), BackgroundColor3 = w[11](255), BackgroundTransparency = 1, Text = d[1], TextSize = 14, TextTruncate = Enum.TextTruncate.AtEnd, TextXAlignment = Enum.TextXAlignment.Left, TextColor3 = v, Parent = G}, {}, R[6][R[5]](5);
+        m:YI(Y, 0, O, w[24](34, 0, 8, 0));
+        local m = K("TextButton", Q, Y);
+        local Q = w[20](m, d[1] == "Copy Colour" and "copy" or "clipboard-paste", 14, v);
+        Q.AnchorPoint = Vector2.new(0, 0.5);
+        Q.Position = UDim2.new(0, - 22, 0.5, 0);
+        local function R()
+            local c, K = w[15][6][w[15][5]], {BackgroundTransparency = 0.9};
+            K.TextColor3 = t and v or Z[6][Z[5]].text_bright;
+            c(m, K, 0.08);
+        end;
+        m.MouseEnter:Connect(R);
+        local function R()
+            w[15][6][w[15][5]](m, {BackgroundTransparency = 1, TextColor3 = v}, 0.08);
+        end;
+        m.MouseLeave:Connect(R);
+        local function R(v)
+            if v.UserInputType == Enum.UserInputType.MouseButton1 or v.UserInputType == Enum.UserInputType.Touch then
+                if t then
+                    return;
+                end;
+                d[2]();
+                w[18](Q, Z[6][Z[5]].acc_top, 0.1);
+                local Q = G:FindFirstAncestorWhichIsA("CanvasGroup");
+                task.delay(0.35, function ()
+                    if Q then
+                        if Q.Parent then
+                            if Q.Interactable ~= false then
+                                w[27][6][w[27][5]]();
+                            end;
+                        end;
+                    end;
+                end);
+            end;
+        end;
+        m.InputBegan:Connect(R);
+    end;
+end,
+nil, {top = Z[6][Z[5]].val_top, bot = Z[6][Z[5]].val_bot, border = Z[6][Z[5]].val_border});
+end;
+j.MouseButton2Click:Connect(E);
+local function m(w)
+if w.UserInputType ~= Enum.UserInputType.Touch then
+    return;
+end;
+local Z = w.Position;
+task.delay(0.45, function ()
+    if w.UserInputState ~= Enum.UserInputState.End then
+        if w.UserInputState ~= Enum.UserInputState.Cancel then
+            if (w.Position - Z).Magnitude < 14 then
+                E();
+            end;
+        end;
+    end;
+end);
+end;
+j.InputBegan:Connect(m);
+j.Destroying:Connect(function ()
+s = nil;
+end);
+V(o, x, k);
+if o then
+W[6][W[5]].alpha[o] = 1;
+end;
+if l then
+task.defer(k, x, l);
+end;
+return {set = k, button = j};
+end;
+end;
+end
+
+s = W({parent = E[6][E[5]], size = UDim2.fromOffset(o, 40), radius = 8, top = Z[6][Z[5]].box, bot = Z[6][Z[5]].box, border = Z[6][Z[5]].ctrl_edge});
+G.ZIndex = 55;
+G.Visible = false;
+G.Active = true;
+Q[6][Q[5]]("TextLabel", {Position = UDim2.fromOffset(10, 4), Size = UDim2.new(1, - 20, 0, 22), Text = t, FontFace = R(true), TextColor3 = Z[6][Z[5]].text_bright, TextXAlignment = Enum.TextXAlignment.Left, TextTruncate = Enum.TextTruncate.AtEnd, Parent = s});
+Q[6][Q[5]]("Frame", {Position = UDim2.fromOffset(8, 27), Size = UDim2.new(1, - 16, 0, 1), BackgroundColor3 = Z[6][Z[5]].line, Parent = s});
+local W = Q[6][Q[5]]("ScrollingFrame", {Position = UDim2.fromOffset(9, 30), Size = UDim2.new(1, - 14, 1, - 36), BackgroundTransparency = 1, BorderSizePixel = 0, ScrollBarThickness = 2, ScrollBarImageColor3 = Z[6][Z[5]].scroll, VerticalScrollBarInset = Enum.ScrollBarInset.ScrollBar, ScrollingDirection = Enum.ScrollingDirection.Y, CanvasSize = UDim2.new(), Parent = s});
+local Z = setmetatable({body = W, cursor = 0, top = 30, bottom = 6}, V[6][V[5]]);
+Z.resize = function (Q)
+    G.Size = UDim2.fromOffset(o, math.min(2+ Q.top + Q.cursor + Q.bottom, w[6][w[5]].panel_h));
+    W.CanvasSize = UDim2.fromOffset(0, Q.cursor + 2);
+end;
+x(Z);
+Z:resize();
+s = {frame = G, open = function (w)
+    m[8](nil);
+    m[9][6][m[9][5]]();
+    local W, Z, Q, R = E[6][E[5]].AbsolutePosition, E[6][E[5]].AbsoluteSize, G.Size.Y.Offset, m[10][6][m[10][5]]();
+    local E;
+    if w then
+        local V, t = w.AbsolutePosition - W, w.AbsoluteSize;
+        E = V.X + t.X + 8;
+        E = if E + o > Z.X - 4 then V.X - o - 8 else E;
+    else
+        E = R.X - W.X + 12;
+    end;
+    E = m[11][6][m[11][5]](E, 4, math.max(4, Z.X - o - 4));
+    w = m[11][6][m[11][5]](R.Y - W.Y - 14, 4, math.max(4, Z.Y - Q - 4));
+    G.Position = UDim2.fromOffset(E, w - 6);
+    G.Visible = true;
+    Z, R = m[12][6][m[12][5]], {};
+    R.Position = UDim2.fromOffset(E, w);
+    Z(G, R, 0.14);
+    m[13][6][m[13][5]] = {frame = G, owner = G, parent = nil};
+end,
+close = function ()
+    if G.Visible then
+        m[8](nil);
+    end;
+end};
+return s;
+end;
+end;
+end
+
+W[6][W[5]]("UIListLayout", {Padding = UDim.new(0, 2), SortOrder = Enum.SortOrder.LayoutOrder});
+m:YI(s, 0, Z, R(0, 0, 0, 10));
+x[G] = E("ScrollingFrame", v, s);
+end;
+local E = {frame = t, balance = function (Z)
+local function R(t)
+    local o = {};
+    for G, G in ipairs(t:GetChildren()) do
+        if G:IsA("Frame") then
+            o[#o + 1] = G;
+        end;
+    end;
+    table.sort(o, function (t, G)
+        return t.LayoutOrder < G.LayoutOrder;
+    end);
+    return o;
+end;
+local function t(o)
+    local G = 0;
+    for s, s in ipairs(o) do
+        G += s.Size.Y.Offset + 2;
+    end;
+    return G;
+end;
+for o = 1, 12, 1 do
+    Z, o = R(x[1]), R(x[2]);
+    local G, s, v, c, d, l, K = t(Z), t(o), x[1], x[2];
+    if s > G then
+        v, c, d, l, K = x[2], x[1], o, s, G;
+    else
+        d, l, K = Z, G, s;
+    end;
+    v = d[#d];
+    if v then
+        if #d < 2 then
+            break;
+        end;
+    else
+        break;
+    end;
+    s = v.Size.Y.Offset + 2;
+    if math.abs(l - s - (K + s)) >= l - K then
+        break;
+    end;
+    s = 0;
+    for Z, Z in ipairs((R(c))) do
+        s = math.max(s, Z.LayoutOrder);
+    end;
+    v.LayoutOrder = s + 1;
+    v.Parent = c;
+end;
+end,
+split = function (Z, Z)
+x[1].Size = UDim2.new(Z, - 179 * Z, 1, - (23- Q + 36) - 9);
+x[2].Position = UDim2.new(Z, 170-179 * Z, 0, 23- Q + 36);
+x[2].Size = UDim2.new(1- Z, - 179 * (1- Z), 1, - (23- Q + 36) - 9);
+end};
+E.section = function (Z, Q, R, t, o)
+o = o or {};
+t = x[Q];
+Q = W[6][W[5]]("Frame", {Size = UDim2.new(1, 0, 0, 25), BackgroundTransparency = 1, LayoutOrder = #t:GetChildren(), Parent = t});
+W[6][W[5]]("TextLabel", {Position = UDim2.fromOffset(3, 0), Size = UDim2.new(1, - 24, 0, 23), Text = string.upper(R), TextSize = 11, FontFace = w[6](true), TextColor3 = w[7][6][w[7][5]].category, TextXAlignment = Enum.TextXAlignment.Left, Parent = Q});
+Z = w[8]({parent = Q, pos = UDim2.fromOffset(0, 23), size = UDim2.new(1, 0, 0, 10), radius = 8, border = w[7][6][w[7][5]].group_border, top = w[7][6][w[7][5]].box, bot = w[7][6][w[7][5]].box});
+local G
+
+s({parent = Q, pos = UDim2.fromOffset(9, 5), size = UDim2.fromOffset(26, 26), radius = 6, top = G[6][G[5]].val_top, bot = G[6][G[5]].val_bot, border = G[6][G[5]].val_border});
+t[6][t[5]]("ImageLabel", {Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, Image = v(Z, 48), Parent = m}, {o[6][o[5]](5)});
+j = c[Z.UserId];
+t[6][t[5]]("TextLabel", {Position = UDim2.fromOffset(43, 3), Size = UDim2.new(1, - 250, 0, 16), Text = Z.DisplayName, TextSize = 13, TextColor3 = G[6][G[5]].text_on, TextXAlignment = Enum.TextXAlignment.Left, TextTruncate = Enum.TextTruncate.AtEnd, Parent = Q});
+t[6][t[5]]("TextLabel", {Position = UDim2.fromOffset(43, 18), Size = UDim2.new(1, - 250, 0, 14), Text = "@" .. Z.Name .. (j and "  -  " .. j or ""), TextSize = 11, TextColor3 = d(j) or G[6][G[5]].text_off, TextXAlignment = Enum.TextXAlignment.Left, TextTruncate = Enum.TextTruncate.AtEnd, Parent = Q});
+local function m(W, R, V)
+    local x = t[6][t[5]]("TextLabel", {AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, W, 0, 0), Size = UDim2.new(0, R, 1, 0), Text = "-", TextSize = 12, TextColor3 = G[6][G[5]].text, TextXAlignment = Enum.TextXAlignment.Right, TextTruncate = Enum.TextTruncate.AtEnd, Parent = Q});
+    local t = w[15](Q, V, 12, G[6][G[5]].icon_dim, UDim2.new(1, W - R - 16, 0.5, - 6));
+    local function R()
+        t.Position = UDim2.new(1, W - x.TextBounds.X - 17, 0.5, - 6);
+    end;
+    x:GetPropertyChangedSignal("TextBounds"):Connect(R);
+    R();
+    return x;
+end;
+local W
+
+[11361] = function (m, m)
+    return function (m, m, w, w)
+        local w = m[1];
+        local W = m[2];
+        local E = m[3];
+        local Z = m[4];
+        local Q = m[5];
+        local R = m[6];
+        local V = m[7];
+        local t = m[8];
+        return function (m, x, o, G, s, v)
+            w(m, {tex = W.glow, color = E(Z(x), x), life = Q(0.35, 0.35, v), size = R(8 * G, 0.12), trans = V(0.2, 1), rot = NumberRange.new(0, 0), z = - 1}):Emit(1);
+            w(m, {tex = W.glint, color = E(t, o), speed = Q(4, 16, 1), life = Q(1, 1.8, v), accel = Vector3.new(0, - 3, 0), drag = 1, rotSpeed = NumberRange.new(- 90, 90), size = NumberSequence.new({NumberSequenceKeypoint.new(0, 0), NumberSequenceKeypoint.new(0.2, 2.2 * G), NumberSequenceKeypoint.new(0.5, 1.2 * G), NumberSequenceKeypoint.new(0.7, 2.2 * G), NumberSequenceKeypoint.new(1, 0)})}):Emit(math.floor(34 * s + 0.5));
+            w(m, {tex = W.gem, color = E(Z(x), o), speed = Q(8, 24, 1), life = Q(0.8, 1.5, v), accel = Vector3.new(0, - 8, 0), drag = 1.5, rotSpeed = NumberRange.new(- 240, 240), size = R(1.1 * G, 0.25)}):Emit(math.floor(14 * s + 0.5));
+            w(m, {tex = W.orb, color = E(x, o), speed = Q(2, 9, 1), life = Q(0.9, 1.6, v), accel = Vector3.new(0, 3, 0), drag = 1.5, rot = NumberRange.new(0, 0), size = R(1.8 * G, 0.3)}):Emit(math.floor(10 * s + 0.5));
+            return 2 * v;
+        end;
+    end;
+end
+
+w[10](Q, "chevron-down", 12, w[7][6][w[7][5]].icon_dim, UDim2.new(1, - 18, 0, 6));
+local function o()
+    v.folded = not v.folded;
+    t.Rotation = v.folded and - 90 or 0;
+    v:resize();
+    if v.refit then
+        task.defer(v.refit);
+    end;
+end;
+v.fold_toggle = o;
+Z.MouseButton1Click:Connect(o);
+w[11][6][w[11][5]](v, R, Q);
+return v;
+end;
+E.tabbox = function (Z, Q, R, t, o, G)
+local s = G or {};
+local G = s.shared == true;
+o = x[Q];
+local x = W[6][W[5]]("Frame", {Size = UDim2.new(1, 0, 0, 25), BackgroundTransparency = 1, LayoutOrder = #o:GetChildren(), Parent = o});
+W[6][W[5]]("TextLabel", {Position = UDim2.fromOffset(3, 0), Size = UDim2.new(1, - 24, 0, 23), Text = string.upper(R), TextSize = 11, FontFace = w[6](true), TextColor3 = w[7][6][w[7][5]].category, TextXAlignment = Enum.TextXAlignment.Left, Parent = x});
+local v = w[8]({parent = x, pos = UDim2.fromOffset(0, 23), size = UDim2.new(1, 0, 0, 10), radius = 7, border = w[7][6][w[7][5]].box_border, top = w[7][6][w[7][5]].box, bot = w[7][6][w[7][5]].box});
+local c = (s.top or 5) + (s.bar_parent and 0 or 33);
+Z
+
+V = w.flashes[m];
+if R and R.h.Parent then
+    V = R;
+else
+    if w.flashCount >= 8 then
+        return;
+    end;
+    local t = Instance.new("Highlight");
+    t.Name = "AureliaHitFlash";
+    t.Adornee = m;
+    t.Parent = W();
+    R = {h = t, stamp = 0};
+    w.flashes[m] = R;
+    w.flashCount = w.flashCount + 1;
+    V = R;
+end;
+V.stamp = V.stamp + 1;
+local W = V.stamp;
+local R = V.h;
+local t = E.flashDur;
+R.DepthMode = E.flashThrough and Enum.HighlightDepthMode.AlwaysOnTop or Enum.HighlightDepthMode.Occluded;
+R.FillColor = Q;
+R.OutlineColor = Q;
+if V.tween then
+    V.tween:Cancel();
+end;
+R.Enabled = true;
+R.FillTransparency = 1- E.flashFill;
+R.OutlineTransparency = 0;
+V.tween = Z:Create(R, TweenInfo.new(t, Enum.EasingStyle.Quad, Enum.EasingDirection.In), {FillTransparency = 1, OutlineTransparency = 1});
+V.tween:Play();
+task.delay(t + 0.05, function ()
+    if V.stamp ~= W then
+        return;
+    end;
+    w.flashes[m] = nil;
+    w.flashCount = w.flashCount - 1;
+    R:Destroy();
+end);
+end;
+end;
+end
+
+c in s(x) do
+    if not (o(Q, c.name, c.cf.Position)) then
+        if (c.cf.Position - w.Position).Magnitude < 60 then
+            E:FireServer("PlaceBuilding", c.name, c.cf);
+            R = t;
+            break;
+        end;
+    end;
+end;
+else
+R = m;
+end;
+if Z.build then
+if Z.building then
+    if R ~= t then
+        local s = Vector3.new(W.root.Position.X - w.Position.X, 0, W.root.Position.Z - w.Position.Z);
+        if s.Magnitude > 0.1 then
+            local W = s.Unit;
+            local s = G(w.Position + W * Z.buildDist);
+            if s then
+                if o(Q, Z.building, s) then
+                    m = R;
+                else
+                    local w = CFrame.new(s, s + W);
+                    E:FireServer("PlaceBuilding", Z.building, w);
+                    x[#x + 1] = {name = Z.building, cf = w};
+                    if #x > 10 then
+                        table.remove(x, 1);
+                    end;
+                    m = t;
+                end;
+            else
+                m = R;
+            end;
+        else
+            m = R;
+        end;
+    else
+        m = R;
+    end;
+else
+    m = R;
+end;
+else
+m = R;
+end;
+else
+end;
+else
+end;
+else
+end;
+else
+V(v, function (m)
+return m:GetAttribute("Constructor") == "Hammer";
+end);
+end;
+else
+end;
+else
+end;
+else
+end;
+else
+end;
+else
+end;
+else
+end;
+end;
+end;
+end;
+end
+
+[3568] = function (m, m, m, m)
+    return function (m, m, m, w, w)
+        local w = m[1];
+        local W = m[2];
+        local E = m[3];
+        local Z = m[4];
+        local Q = m[5];
+        local R = m[6];
+        local V = m[7];
+        local t = m[8];
+        local x = m[9];
+        return function (m, o, G, s, v, c)
+            w(m, {tex = W.glow, color = E(Z(o), o), life = Q(0.4, 0.4, c), size = R(9 * s, 0.12), trans = V(0.15, 1), rot = NumberRange.new(0, 0), z = - 1}):Emit(1);
+            w(m, {tex = W.bubble, color = E(o, G), life = Q(0.5, 0.5, c), size = t(0.5 * s, 12 * s), trans = V(0.2, 1), rot = NumberRange.new(0, 0)}):Emit(1);
+            w(m, {tex = W.flake, color = E(Z(o), G), speed = Q(8, 24, 1), life = Q(0.8, 1.5, c), accel = Vector3.new(0, - 5, 0), drag = 2.4, rotSpeed = NumberRange.new(- 140, 140), size = t(2.3 * s, 0.3 * s), trans = V(0, 1)}):Emit(math.floor(14 * v + 0.5));
+            w(m, {tex = W.dot, color = E(x, o), speed = Q(10, 34, 1), life = Q(0.5, 1, c), drag = 2, accel = Vector3.new(0, - 4, 0), size = t(0.7 * s, 0)}):Emit(math.floor(18 * v + 0.5));
+            return 1.7 * c;
+        end;
+    end;
+end
+
+[12657] = function (m, m)
+    return function (m, w)
+        local w = m[1];
+        local W = m[2];
+        local E = m[3];
+        local Z = m[4];
+        return function (m, Q, R, V)
+            local function t(x)
+                if V then
+                    if V.Parent then
+                        V.Text = x;
+                        V.Visible = true;
+                    end;
+                end;
+            end;
+            local V = w:FindFirstChild("UI");
+            V = V and (V:FindFirstChild("Assets"));
+            V = V and (V:FindFirstChild("Templates"));
+            local w = V and (V:FindFirstChild("RegViewport"));
+            if not (w) then
+                t("preview template not found");
+                return;
+            end;
+            local V = W(Q);
+            if not (V) then
+                t("no rank");
+                return;
+            end;
+            local W = w:Clone();
+            w = W:FindFirstChildOfClass("WorldModel");
+            local x = w and (w:FindFirstChild("Viewmodel"));
+            if not x then
+                W:Destroy();
+                t("template has no rig");
+                return;
+            end;
+            w.Parent = m;
+            W:Destroy();
+            x:PivotTo(CFrame.new(0, 0, 0));
+            local o = Instance.new("Camera");
+            o.FieldOfView = 24;
+            o.Parent = m;
+            m.CurrentCamera = o;
+            local function G()
+                local s
+
+[1554] = function (m, m, m, m, m)
+    return function (m)
+        local w = m[1];
+        return function (W)
+            if type(W) == "number" then
+                return "rbxassetid://" .. W;
+            end;
+            if type(W) ~= "string" then
+                return "";
+            elseif W == "" then
+                return "";
+            end;
+            if W:find("^rbx") then
+                return W;
+            end;
+            if w[W] ~= nil then
+                return w[W];
+            end;
+            local E = "";
+            pcall(function ()
+                if m[2] then
+                    if not (getcustomasset) then
+                        return;
+                    end;
+                else
+                    return;
+                end;
+                local Z, Q;
+                if W:find("^https?://") then
+                    Z, Q = W, m[3] .. "/url_" .. W:gsub("[^%w]", ""):sub(- 40) .. ".png";
+                else
+                    if W:find("^aur:") then
+                        local R = m[4][6][m[4][5]][W:sub(5)];
+                        local V = type(R) == "string" and R:match("^(.-)|");
+                        if not (V) then
+                            return;
+                        end;
+                        Q = m[3] .. "/aur_" .. V .. ".png";
+                    else
+                        Z, Q = (m[5]:format(W)), m[3] .. "/" .. W .. ".png";
+                    end;
+                end;
+                if not (isfile(Q)) then
+                    writefile(Q, game:HttpGet(Z));
+                end;
+                E = getcustomasset(Q);
+            end);
+            w[W] = E;
+            return E;
+        end;
+    end;
+end
+
+[7414] = function (m, m)
+    return function (m, m)
+        local w = m[1];
+        local W = m[2];
+        local E = m[3];
+        local Z = m[4];
+        local Q = m[5];
+        local R = m[6];
+        local V = m[7];
+        local t = m[8];
+        local x = m[9];
+        return function (m, o, G, s, v, c)
+            w(m, {tex = W.glow, color = E(Z(o), o), life = Q(0.35, 0.35, c), size = R(9 * s, 0.12), trans = V(0.15, 1), rot = NumberRange.new(0, 0), z = - 1}):Emit(1);
+            w(m, {tex = W.bigslash, color = E(o, G), bright = 2.5, life = Q(0.6, 0.6, c), rotSpeed = NumberRange.new(320, 560), size = t(2 * s, 14 * s), trans = V(0.05, 1)}):Emit(math.floor(4 * v + 0.5));
+            w(m, {tex = W.slash, color = E(Z(o), G), speed = Q(14, 38, 1), life = Q(0.35, 0.65, c), drag = 3, rotSpeed = NumberRange.new(- 420, 420), size = t(3.4 * s, 0.4 * s), trans = V(0, 1)}):Emit(math.floor(10 * v + 0.5));
+            w(m, {tex = W.glint, color = E(x, G), speed = Q(6, 24, 1), life = Q(0.3, 0.7, c), size = t(1.8 * s, 0)}):Emit(math.floor(10 * v + 0.5));
+            return 1 * c;
+        end;
+    end;
+end
+
+I in ipairs(B.stops()) do
+    local p = B.state(I);
+    if p then
+        if p.mode ~= "None" then
+            L[U] = p;
+            _[#_ + 1] = U .. ":" .. p.mode .. "," .. math.floor(p.speed + 0.5) .. "," .. N(Color3.fromHSV(p.a[1], p.a[2], p.a[3])) .. "," .. N(Color3.fromHSV(p.b[1], p.b[2], p.b[3]));
+        end;
+    end;
+end;
+B.keep(L);
+W[6][W[5]].flags[M .. "_anim"] = table.concat(_, ";");
+return;
+end;
+if r.mode == "None" then
+W[6][W[5]].flags[M .. "_anim"] = "";
+return;
+end;
+W[6][W[5]].flags[M .. "_anim"] = r.mode .. "," .. math.floor(r.speed + 0.5) .. "," .. N(Color3.fromHSV(r.a[1], r.a[2], r.a[3])) .. "," .. N(Color3.fromHSV(r.b[1], r.b[2], r.b[3]));
+end;
+local function _(L, U, I)
+local p = (U - L.t0) * (0.1+ L.speed / 100 * 1.9) % 1;
+if L.mode == "Rainbow" then
+return Color3.fromHSV((p + (I or 0)) % 1, 1, 1);
+end;
+local U
+
+D = E({class = "TextButton", parent = t, size = UDim2.fromOffset(18, 18), radius = 5, order = s or 0, top = x, bot = x, border = Z[6][Z[5]].ctrl_border, fixed = true, pos = v and UDim2.new(1, 0, 0.5, 0) or nil, anchor = v and Vector2.new(1, 0.5) or nil});
+local t = D:FindFirstChildOfClass("UIGradient");
+Q[6][Q[5]]("Frame", {Position = UDim2.fromOffset(1, 1), Size = UDim2.new(1, - 2, 1, - 2), BackgroundColor3 = Z[6][Z[5]].list_top, Parent = j}, {R[6][R[5]](3)});
+D.ZIndex = 2;
+local s;
+local function v()
+    local k = Color3.fromHSV(K, Y, O);
+    t.Color = ColorSequence.new(k);
+    D.BackgroundTransparency = 1- F;
+    if o then
+        W[6][W[5]].flags[o] = k;
+        W[6][W[5]].alpha[o] = F;
+    end;
+    if G then
+        task.spawn(G, k, F);
+    end;
+    if s then
+        s();
+    end;
+end;
+local function k(M, B)
+    K
+
+{};
+l.TextColor3 = w[7][6][w[7][5]].tab_off;
+d(Q, l, 0.1);
+end;
+end;
+K.MouseLeave:Connect(t);
+local function Q()
+m(D, true);
+end;
+K.MouseButton1Click:Connect(Q);
+Z = W[6][W[5]];
+local Q = setmetatable({wrap = x, box = v, body = Z("Frame", {Position = Y(), Size = UDim2.new(1, - 16, 1, 0), BackgroundTransparency = 1, Visible = D == 1, Parent = v}), column = o, page = E, title = k, cursor = 0, top = c, bottom = s.bottom or 5, tab_group = O, rowpanels = k == "Settings"}, w[9][6][w[9][5]]);
+Q.resize = function ()
+if O.active == D then
+F();
+elseif G then
+if D == 1 then
+    F();
+end;
+end;
+end;
+Q.select_tab = function ()
+m(D, false);
+end;
+O.secs[D] = Q;
+w[11][6][w[11][5]](Q, R .. " " .. k, x);
+end;
+table.insert(w[14], function ()
+j(false);
+end);
+local Z
+
+Instance.new("Attachment");
+l.Parent = workspace.Terrain;
+l.WorldPosition = w;
+W(l, {tex = E.comet, color = Z(Q, G), bright = 3, speed = R(0, 8, 1), life = R(0.45, 0.8, d), accel = Vector3.new(0, - 75, 0), orient = Enum.ParticleOrientation.VelocityParallel, rot = NumberRange.new(0, 0), size = V(7 * v, 1 * v), spread = Vector2.new(60, 60)}):Emit(t(14 * c));
+W(l, {tex = E.glint, color = Z(Q, s), speed = R(0, 10, 1), life = R(0.5, 0.9, d), accel = Vector3.new(0, - 60, 0), size = V(1.6 * v, 0), spread = Vector2.new(60, 60)}):Emit(t(12 * c));
+W(m, {tex = E.flare, color = Z(x(G), s), bright = 3, life = R(0.3, 0.3, d), size = o(10 * v, 0.3), rot = NumberRange.new(0, 0)}):Emit(1);
+task.delay(1.6, function ()
+    l:Destroy();
+end);
+return 1.4 * d;
+end;
+end;
+end
+
+x(W.hit);
+end;
+t.lostAt = nil;
+elseif Z[6][Z[5]] then
+t.lostAt = t.lostAt or G;
+if G - t.lostAt > W.stick then
+Q();
+return;
+end;
+end;
+end;
+if Z[6][Z[5]] then
+if t.roll then
+if G - t.since < W.react then
+return;
+end;
+else
+return;
+end;
+else
+return;
+end;
+if W.lethal then
+if not (o(Z[6][Z[5]], m)) then
+w.fire(false);
+return;
+end;
+end;
+if W.hold and m:GetAttribute("AutoFire") == true then
+w.fire(true);
+elseif not (w.firing()) then
+if m:GetAttribute("Local_IsShooting") ~= true then
+local E = tonumber(m:GetAttribute("FireRate")) or 0;
+if G - t.lastShot >= (W.hold and E or math.max(W.delay, E)) then
+t.lastShot = G;
+w.tap(0.03);
+end;
+end;
+end;
+end;
+end;
+end
+
+[7722] = function (m, m, m)
+    return function (m, w, w)
+        local w = m[1];
+        local W = m[2];
+        local E = m[3];
+        local Z = m[4];
+        local Q = m[5];
+        local R = m[6];
+        return function (m, V, t, x, o, G, s)
+            w(m, {tex = W.orb, color = E(Z(V), t), bright = 3, speed = Q(0.3, 1.5, 1), life = Q(2, 3.4, G), accel = Vector3.new(0, 0.8, 0), drag = 0.8, size = NumberSequence.new({NumberSequenceKeypoint.new(0, 0), NumberSequenceKeypoint.new(0.15, 0.9 * x), NumberSequenceKeypoint.new(0.3, 0.4 * x), NumberSequenceKeypoint.new(0.45, 0.9 * x), NumberSequenceKeypoint.new(0.6, 0.4 * x), NumberSequenceKeypoint.new(0.75, 0.9 * x), NumberSequenceKeypoint.new(1, 0)})}):Emit(R(1.4 * o));
+            return 3.8 * G;
+        end;
+    end;
+end
+
+W in w(Z) do
+    if W.paint then
+        W.paint(true);
+    end;
+end;
+return;
+end;
+E[6][E[5]] = V;
+if V.autobalance then
+if not (V.balanced) then
+    if V.balance then
+        V.balanced = true;
+        V:balance();
+    end;
+end;
+end;
+Q[6][Q[5]] += 1;
+local w = Q[6][Q[5]];
+local W = R[6][R[5]].tab;
+local E = W:find("Fade", 1, true) ~= nil;
+local t = W:find("Up", 1, true) and UDim2.fromOffset(0, 12) or W:find("Down", 1, true) and UDim2.fromOffset(0, - 12) or W:find("Left", 1, true) and UDim2.fromOffset(22, 0) or W:find("Right", 1, true) and UDim2.fromOffset(- 22, 0) or W == "Fade" and UDim2.fromOffset(0, 8) or nil;
+local function x()
+if w ~= Q[6][Q[5]] then
+    return;
+end;
+local w = ipairs;
+for Q
+
+[12520] = function (m, m)
+    return function (m, m, m, m)
+        local w = m[1];
+        local W = m[2];
+        return function ()
+            local m = w.world;
+            if m.started then
+                return;
+            end;
+            m.started = true;
+            local function w(E)
+                if E.ClassName == "ProximityPrompt" then
+                    m.prompts[E] = true;
+                else
+                    local Z = E.Name;
+                    if Z == "BuildingHealth" then
+                        m.health[E] = true;
+                    elseif Z == "ConstructHealth" then
+                        m.health[E] = true;
+                    end;
+                end;
+            end;
+            W[#W + 1] = workspace.DescendantAdded:Connect(w);
+            task.spawn(function ()
+                local m = 0;
+                for W, W in ipairs(workspace:GetDescendants()) do
+                    w(W);
+                    m += 1;
+                    if m % 4000 == 0 then
+                        task.wait();
+                    end;
+                end;
+            end);
+        end;
+    end;
+end
+
+O = ...;
+local F = Z == "UpdateLook" and (type(O) == "number" or O == "reset");
+if F then
+    local F = w.Parent;
+    if F then
+        if F.ClassName == "Tool" then
+            if F.Parent == Q.Character then
+                local F = R(type(O) == "number" and O or 0);
+                F = if O == "reset" then if F == 0 then O else F else F;
+                local R = m[69](select(3, ...));
+                return V(w, Y, Z, F, m:xI(R));
+            end;
+        end;
+    end;
+end;
+end;
+if Y == "FireServer" then
+if not E[6][E[5]] then
+    if typeof(w) == "Instance" then
+        if w.Name == "RemoteEvent" then
+            W = w.Parent;
+            if W then
+                if W.ClassName == "Tool" then
+                    if W.Parent == Q.Character then
+                        local E
+
+m(- 164, 62, "calendar");
+E[6][E[5]][Z] = {button = Q, bar = Y, dist = W, hp = R, age = V};
+l(Z, E[6][E[5]][Z]);
+Q.MouseEnter:Connect(function ()
+    if w[17][6][w[17][5]] ~= Z then
+        w[18][6][w[18][5]](Q, {BackgroundTransparency = 0.95}, 0.08);
+    end;
+end);
+Q.MouseLeave:Connect(function ()
+    if w[17][6][w[17][5]] ~= Z then
+        w[18][6][w[18][5]](Q, {BackgroundTransparency = 1}, 0.08);
+    end;
+end);
+local function m()
+    w[19](Z);
+end;
+Q.MouseButton1Click:Connect(m);
+Q.MouseButton2Click:Connect(function ()
+    w[17][6][w[17][5]] = Z;
+    K();
+    w[21](Z, Q);
+end);
+end;
+K();
+end;
+end;
+end
+
+m and (m:FindFirstChildOfClass("Humanoid"));
+if W.aaShow ~= true or W.rage == true or not w then
+    if E[6][E[5]] then
+        Z();
+    end;
+    return;
+elseif Q then
+    if Q.Health <= 0 then
+        if E[6][E[5]] then
+            Z();
+        end;
+        return;
+    elseif Q.SeatPart then
+        if E[6][E[5]] then
+            Z();
+        end;
+        return;
+    end;
+else
+    if E[6][E[5]] then
+        Z();
+    end;
+    return;
+end;
+if if E[6][E[5]] then
+    E[6][E[5]].hum ~= Q
+else
+    not E[6][E[5]] then
+        Z();
+        E[6][E[5]] = {hum = Q, auto = Q.AutoRotate};
+    end;
+    Q.AutoRotate = false;
+    w.CFrame = CFrame.new(w.Position) * CFrame.Angles(0, t() + R[6][R[5]], 0);
+end;
+end;
+end
+
+[12673] = function (m, m)
+    return function (m)
+        local w = m[1];
+        local W = m[2];
+        local E = m[3];
+        local Z = m[4];
+        local Q = m[5];
+        local R = m[6];
+        local V = m[7];
+        local t = m[8];
+        return function (m, x, o, G, s, v, c)
+            w(m, {tex = W.flake, color = E(Z(x), o), bright = 2, speed = Q(0.2, 1, 1), life = Q(2, 3, v), accel = Vector3.new(0, - 1.6, 0), drag = 0.6, rotSpeed = NumberRange.new(- 60, 60), size = R(1 * G, 0.5 * G)}):Emit(V(2 * s));
+            w(m, {tex = W.dot, color = E(t, o), speed = Q(0.2, 1, 1), life = Q(1.6, 2.6, v), accel = Vector3.new(0, - 1.4, 0), size = R(0.3 * G, 0)}):Emit(V(2 * s));
+            return 3.2 * v;
+        end;
+    end;
+end
+
+[5868] = function (m, m)
+    return function (m, m, w, w, w)
+        local w = m[1];
+        local W = m[2];
+        local E = m[3];
+        local Z = m[4];
+        local Q = m[5];
+        local R = m[6];
+        local V = m[7];
+        local t = m[8];
+        return function (m, x, o, G, s, v, c)
+            w(m, {tex = W.dot, color = E(Z, x), bright = 3, speed = Q(0.3, 1.5, 1), life = Q(1.6, 2.8, v), accel = Vector3.new(0, 3.5, 0), drag = 0.8, size = R(0.45 * G, 0.2)}):Emit(V(5 * s));
+            w(m, {tex = W.orb, color = E(t(x), o), speed = Q(0.3, 1), life = Q(1.4, 2.2, v), accel = Vector3.new(0, 3, 0), size = R(0.8 * G, 0.25)}):Emit(V(1 * s));
+            return 3.2 * v;
+        end;
+    end;
+end
+
+[9579] = function (m, m, m)
+    return function (m, m, w, w)
+        local w = m[1];
+        local W = m[2];
+        local E = m[3];
+        local Z = m[4];
+        local Q = m[5];
+        return function ()
+            if not (w[6][w[5]].Parent) then
+                return;
+            end;
+            if W[6][W[5]] then
+                if E.MouseBehavior ~= Enum.MouseBehavior.Default then
+                    E.MouseBehavior = Enum.MouseBehavior.Default;
+                end;
+            end;
+            if not Z[6][Z[5]] then
+                return;
+            end;
+            local m = E:GetMouseLocation();
+            Q.Position = UDim2.fromOffset(m.X, m.Y);
+            if E.MouseIconEnabled then
+                E.MouseIconEnabled = false;
+            end;
+        end;
+    end;
+end
+
+[13645] = function (m, w, w)
+    return function (w, W, W)
+        local W = w[1];
+        local E = w[2];
+        local Z = w[3];
+        local Q = w[4];
+        local R = w[5];
+        local V = w[6];
+        local t = w[7];
+        local x = w[8];
+        local o = w[9];
+        local G = w[10];
+        local s = w[11];
+        local v = w[12];
+        local c = w[13];
+        local d = w[14];
+        local l = w[15];
+        local K = w[16];
+        return function (w, ...)
+            local Y = W();
+            local W = Y == "FireServer" and not E[6][E[5]] and Z.aa == true and typeof(w) == "Instance" and (w.Name == "UnreliableRemoteEvent" or w.Name == "RemoteEvent");
+            if W then
+                local Z
+
+k in l(t) do
+    K = W[6][W[5]]("TextButton", {Position = UDim2.new((D - 1) / d, 0, 0, 0), Size = UDim2.new(1 / d, 0, 1, 0), BackgroundTransparency = 1, ZIndex = 4, Parent = Q});
+    local Q = W[6][W[5]]("TextLabel", {Size = UDim2.new(1, - 6, 1, 0), Position = UDim2.fromOffset(3, 0), Text = k, TextSize = 13, TextColor3 = w[7][6][w[7][5]].tab_off, TextXAlignment = Enum.TextXAlignment.Center, TextTruncate = Enum.TextTruncate.AtEnd, ZIndex = 5, Parent = K});
+    O.labels[D] = Q;
+    local function t()
+        if O.active ~= D then
+            local d
+
+[364] = function (m, m, m, m)
+    return function (m, m, w, w)
+        local w = m[1];
+        local W = m[2];
+        local E = m[3];
+        local Z = m[4];
+        local Q = m[5];
+        local R = m[6];
+        local V = m[7];
+        return function (m)
+            if w.jh then
+                if W.on then
+                    return;
+                end;
+            elseif w.auto then
+                if W.on then
+                    return;
+                end;
+            elseif w.bhop then
+                if W.on then
+                    return;
+                end;
+            elseif w.air then
+                if W.on then
+                    return;
+                end;
+            elseif w.grav then
+                if W.on then
+                    return;
+                end;
+            else
+                return;
+            end;
+            if w.grav then
+                workspace.Gravity = w.gravValue or 80;
+            end;
+            local W
+
+W.MoveDirection;
+if V.Magnitude > 4 then
+    if x.Magnitude > 0.05 then
+        local o = math.min(V.Magnitude * (1+ (w.bhopGain or 0.06)), w.bhopMax or 45);
+        local G = V.Unit:Lerp(Vector3.new(x.X, 0, x.Z).Unit, 0.35).Unit * o;
+        t.AssemblyLinearVelocity = Vector3.new(G.X, R.Y, G.Z);
+    end;
+end;
+end;
+end;
+W:ChangeState(Enum.HumanoidStateType.Jumping);
+end;
+if w.air then
+if not (E) then
+Z = W.MoveDirection;
+if Z.Magnitude > 0.05 then
+Q = t.AssemblyLinearVelocity;
+local W
+
+W.Name;
+v.dir = O.Magnitude > 0.01 and O.Unit or v.dir;
+task.spawn(c, o, F, W.Name);
+if F ~= Q then
+    O = m[69](select(4, ...));
+    return V(w, Y, E, Z, F, m:xI(O));
+end;
+elseif E == "Throw" and typeof(Z) == "Vector3" and x.grenadeAt then
+local Q = W:FindFirstChild("Configuration");
+local W = Q and (Q:GetAttribute("ThrowSpeed"));
+Q = type(W) == "number" and x.lowArc(Z, x.grenadeAt, W);
+x.grenadeAt = nil;
+if Q then
+    local t
+
+1 do
+    E = Q.Loaded[W];
+    if E then
+        break;
+    elseif R ~= V[6][V[5]] then
+        break;
+    end;
+    task.wait(0.5);
+end;
+if R ~= V[6][V[5]] then
+    return;
+end;
+w = if E then {regular = E, bold = Q.Bold[W] or E} else w;
+end;
+if not (w) then
+if not t then
+    x[6][x[5]].notify(W .. " could not be loaded", "x", "Font");
+end;
+return;
+end;
+else
+end;
+local W = {[o(false).Family] = true, [o(true).Family] = true};
+G[6][G[5]] = w;
+local w
+
+[14033] = function (m, m, m, m, m)
+    return function (m, m, m, m, w, w, w)
+        local w = m[1];
+        return function ()
+            local m = w.weapon();
+            if m then
+                if m:FindFirstChild("RemoteEvent") then
+                    if m:GetAttribute("Constructor") == "Melee" then
+                        return m;
+                    elseif m:GetAttribute("@Constructor") == "Melee" then
+                        return m;
+                    elseif m:GetAttribute("Melee") == true then
+                        return m;
+                    end;
+                end;
+            end;
+            return nil;
+        end;
+    end;
+end
+
+(c - 1) * 90;
+d.ZIndex = 2;
+local l = Instance.new("UIGradient");
+l.Color = Q[6][Q[5]].gradSeq("vis_hitmarker_color", R.markerColor, R.markerColor2);
+l.Parent = d;
+l = Instance.new("UIStroke");
+l.Color = Color3.new(0, 0, 0);
+l.Thickness = 1;
+l.Transparency = 0.55;
+l.Parent = d;
+d.Parent = v;
+G.bars[c] = {bar = d, stroke = l};
+end;
+if G.style == "Dot" then
+local Q = Instance.new("Frame");
+Q.AnchorPoint
+
+G.color;
+Q.ZIndex = 2;
+local R = Instance.new("UICorner");
+R.CornerRadius = UDim.new(1, 0);
+R.Parent = Q;
+R = Instance.new("UIStroke");
+R.Color = Color3.new(0, 0, 0);
+R.Thickness = 1;
+R.Transparency = 0.35;
+R.Parent = Q;
+Q.Parent = v;
+G.dot = Q;
+G.dotStroke = R;
+end;
+v.Parent = V();
+G.root = v;
+end;
+local Q = s / G.dur;
+local R = math.clamp(Q / 0.3, 0, 1);
+local V = 1+2.2 * (R - 1) ^ 3+1.2 * (R - 1) ^ 2;
+local s
+
+[4512] = function (m, m, m, m)
+    return function (m, w)
+        local w = m[1];
+        local W = m[2];
+        local E = m[3];
+        local Z = m[4];
+        local Q = m[5];
+        local R = m[6];
+        local V = m[7];
+        local t = m[8];
+        local x = m[9];
+        return function ()
+            if #w == 0 then
+                if #W == 0 then
+                    if #E == 0 then
+                        return;
+                    end;
+                end;
+            end;
+            local m = workspace.CurrentCamera;
+            if not (m) then
+                return;
+            end;
+            local W = os.clock();
+            Z(m, W);
+            local Z = #w;
+            for o = Z
+
+Z(E.origin, E.dir, x.Position);
+if w or s <= 3 or v <= 4 then
+    G = w and E.part.Name == "Head" or s < v and s <= 1.6;
+else
+    return;
+end;
+else
+return;
+end;
+else
+return;
+end;
+end;
+o = m.model:FindFirstChild(G and "Head" or "Torso") or m.root;
+Q("hit", o, V, G, m.model, o.Position, "Zombie");
+if t <= 0 then
+Q("kill", {Killer = R.Name, Victim = "Zombie", Weapon = E.tool});
+end;
+end;
+end;
+end
+
+[11323] = function (m, m, m)
+    return function (m, w)
+        local w = m[1];
+        local W = m[2];
+        local E = m[3];
+        local Z = m[4];
+        local Q = m[5];
+        local R = m[6];
+        local V = m[7];
+        local t = m[8];
+        return function ()
+            if w[6][w[5]] then
+                if E[6][E[5]] then
+                    Z();
+                end;
+                return;
+            elseif W.aa ~= true then
+                if E[6][E[5]] then
+                    Z();
+                end;
+                return;
+            end;
+            R[6][R[5]] = Q();
+            local m = V.Character;
+            local w
+
+O = M:ToHSV();
+F = B or F;
+v();
+end;
+local M = o or c and c.anim and c.anim.flag;
+local B = c and c.anim;
+local z = type(M) == "string" and not M:find("^ui_") and not M:find("^theme_");
+local function e(r, A, H)
+return {mode = "None", speed = 30, a = {r, A, H}, b = {(r + 0.5) % 1, math.max(A, 0.7), math.max(H, 0.85)}, target = "main", t0 = os.clock()};
+end;
+local r
+
+[8281] = function (m, m, m)
+    return function (m, m, m, m, w)
+        local w = m[1];
+        local W = m[2];
+        local E = m[3];
+        local Z = m[4];
+        local Q = m[5];
+        local R = m[6];
+        local V = m[7];
+        local t = m[8];
+        local x = m[9];
+        local o = m[10];
+        local G = m[11];
+        return function ()
+            local m = 0;
+            while true do
+                local s = w[6][w[5]];
+                if not s.Parent then
+                    break;
+                end;
+                task.wait(1);
+                local w
+
+[9912] = function (m, w, w)
+    return function (w)
+        local W = w[1];
+        local E = w[2];
+        local Z = w[3];
+        local Q = w[4];
+        local R = w[5];
+        local V = w[6];
+        local t = w[7];
+        return function ()
+            if not (W.noclip) then
+                return;
+            end;
+            local w = E.Character;
+            if not (w) then
+                return;
+            end;
+            local W = os.clock();
+            if w ~= Z[6][Z[5]] or W - Q[6][Q[5]] > 0.4 then
+                Z[6][Z[5]]
+
+[12977] = function (m, m, m, m)
+    return function (m, w)
+        local w = m[1];
+        local W = m[2];
+        local E = m[3];
+        local Z = m[4];
+        local Q = m[5];
+        local R = m[6];
+        local V = m[7];
+        local t = m[8];
+        local x = m[9];
+        return function (m)
+            w();
+            if m then
+                if m == W then
+                    return;
+                end;
+            else
+                return;
+            end;
+            local w = E(m);
+            if w then
+                local W = w.CFrame.LookVector;
+                Z[6][Z[5]]
+
+[14462] = function (m, m, m)
+    return function (m, m)
+        local w = m[1];
+        local W = m[2];
+        local E = m[3];
+        local Z = m[4];
+        local Q = m[5];
+        return function (m)
+            if w.closest then
+                local R = W(m);
+                if R then
+                    return R;
+                end;
+            end;
+            local W = E(m);
+            if #W == 0 then
+                return m:FindFirstChild("Head");
+            end;
+            if w.select == "Closest to Crosshair" then
+                local E
+
+[11555] = function (m, m)
+    return function (m, w)
+        local w = m[1];
+        return function (m)
+            local W = m and w[6][w[5]][m.Parent];
+            local w = W and W.agent;
+            if not (w) then
+                return nil;
+            end;
+            W = m.Name;
+            m = w:FindFirstChild(W == "Head" and "Head" or (W:find("Leg") and "L" or "Part"));
+            return m and m:IsA("BasePart") and m or nil;
+        end;
+    end;
+end
+
+[10932] = function (m, m, m, m)
+    return function (m, m, w, w)
+        local w = m[1];
+        return function ()
+            local m = w.Character;
+            local w = m and (m:FindFirstChildOfClass("Tool"));
+            m = w and (w:FindFirstChild("ModelReference"));
+            w = m and m.Value;
+            return typeof(w) == "Instance" and w:IsA("Model") and w.Parent and w or nil;
+        end;
+    end;
+end
+
+[2074] = function (m, m, m, m)
+    return function (m)
+        local w = m[1];
+        local W = m[2];
+        local E = m[3];
+        return function (m)
+            if w[6][w[5]] then
+                if m.UserInputType == Enum.UserInputType.MouseWheel then
+                    E[6][E[5]] = W[6][W[5]](E[6][E[5]] * (m.Position.Z > 0 and 0.87 or 1.1494252873563218), 4, 60);
+                end;
+            end;
+        end;
+    end;
+end
+
+[4679] = function (m, m, m, m)
+    return function (m, m, m, w)
+        local w = m[1];
+        local W = m[2];
+        local E = m[3];
+        local Z = m[4];
+        local Q = m[5];
+        local R = m[6];
+        return function ()
+            while true do
+                task.wait(0.2);
+                if w[6][w[5]] then
+                    if W[6][W[5]] then
+                        if not (W[6][W[5]].Parent) then
+                            break;
+                        end;
+                    end;
+                end;
+                local m = ipairs;
+                for W
+
+[7653] = function (m, m)
+    return function (m, m)
+        return function (m)
+            local w = m and (m:FindFirstChild("ModelReference"));
+            m = w and w:IsA("ObjectValue") and w.Value;
+            w = m and (m:FindFirstChild("Handle"));
+            m = w and (w:FindFirstChild("Muzzle"));
+            return m and m:IsA("Attachment") and m or nil;
+        end;
+    end;
+end
+
+W in pairs(E) do
+    pcall(function ()
+        Q[w] = W;
+    end);
+end;
+task.spawn(function ()
+    local w, W = {}, ipairs;
+    for Z, Z in W(m[3]) do
+        if type(E[Z]) == "string" then
+            if E[Z] ~= "" then
+                w[#w + 1] = E[Z];
+            end;
+        end;
+    end;
+    pcall(function ()
+        game:GetService("ContentProvider"):PreloadAsync(w);
+    end);
+end);
+end;
+end;
+end
+
+{Position = UDim2.fromOffset(8, 1+ (o.top or 5)), Size = UDim2.new(1, - 16, 1, 0), BackgroundTransparency = 1, Parent = Z};
+local v = setmetatable({wrap = Q, box = Z, body = G("Frame", s), column = t, page = E, title = R, cursor = 0, top = o.top or 5, bottom = o.bottom or 5}, w[9][6][w[9][5]]);
+v:resize();
+local Z
+
+Z in j(m:xI(D)) do
+    Y = O == "" or Z.Name:lower():find(O, 1, true) or Z.DisplayName:lower():find(O, 1, true);
+    if Z ~= R then
+        if Y then
+            table.insert(F, Z);
+        end;
+    end;
+end;
+table.sort(F, function (m, Z)
+    return m.DisplayName:lower() < Z.DisplayName:lower();
+end);
+V.Visible = #F == 0;
+O = ipairs;
+for m
+
+F;
+if O then
+    if x.gun() == W then
+        local j = x.rageAim or x.silentPart;
+        local D = j and not x.rageAim and o[6][o[5]][j.Parent];
+        j = if D then if x.protected(D) then nil else j else j;
+        j = j and (if j.Parent then j else nil);
+        D = G(j and (s(j) or j).Position or Q, W, (select(4, ...)));
+        F
+
+Vector3.new(Z.X, 0, Z.Z).Unit;
+local Z = (w.airSpeed or 32) - W:Dot(E);
+if Z > 0 then
+    local R = W + E * math.min(Z, (w.airAccel or 70) * m);
+    R = if R.Magnitude > 95 then R.Unit * 95 else R;
+    t.AssemblyLinearVelocity = Vector3.new(R.X, Q.Y, R.Z);
+end;
+end;
+end;
+end;
+end;
+end;
+end
+
+{"None", "Sawtooth", "Triangle", "Sine", "Rainbow"};
+local function N(g)
+    return string.format("%02X%02X%02X", math.floor(g.R * 255+0.5), math.floor(g.G * 255+0.5), math.floor(g.B * 255+0.5));
+end;
+local function g()
+    if not (z) then
+        return;
+    end;
+    if B then
+        local _
+
+[11858] = function (m, m)
+    return function (m, m, m, w, w, w)
+        local w = m[1];
+        local W = m[2];
+        return function (E)
+            local Z = w:FindFirstChildOfClass("Sky");
+            local Q;
+            if Z then
+                Q = Z;
+            else
+                Z = Instance.new("Sky");
+                Z.Name = "AureliaSky";
+                Z.Parent = w;
+                W[6][W[5]] = Z;
+                Q = Z;
+            end;
+            for w
+
+V in w(Q:GetChildren()) do
+    R = if V:IsA("Frame") then R + (V.Size.Y.Offset + 2) else R;
+end;
+w = E.Size.Y.Offset;
+Q = math.max(Z, w + math.floor(W.column.AbsoluteSize.Y) - R);
+local Z = Q - w;
+if Z == 0 then
+    return;
+end;
+E.Size = UDim2.new(1, 0, 0, Q);
+local R
+
+[9248] = function (m, m, m)
+    return function (m, m)
+        local w = m[1];
+        local W = m[2];
+        return function (m)
+            local E = w[m];
+            if E and E.Parent then
+            else
+                E = Instance.new(m);
+                E.Name = "Aurelia" .. m;
+                E.Enabled = false;
+                E.Parent = W;
+                w[m] = E;
+            end;
+            return E;
+        end;
+    end;
+end
+
+W(m + 1);
+w = (E + Z) / 2;
+x[m].Position = UDim2.fromOffset(w.X, w.Y);
+x[m].Size = UDim2.fromOffset((Z - E).Magnitude + 1, 2);
+x[m].Rotation = math.deg(math.atan2(Z.Y - E.Y, Z.X - E.X));
+end;
+w = W(t);
+o.Position = UDim2.fromOffset(w.X - 1, w.Y);
+end;
+end;
+end
+
+0;
+return;
+end;
+V.frame.Position = t or UDim2.new();
+V.frame.GroupTransparency = E and 1 or 0;
+w = {Position = UDim2.new()};
+if E then
+w.GroupTransparency = 0;
+end;
+m[8][6][m[8][5]](V.frame, w, E and 0.24 or 0.18);
+end;
+x();
+x = ipairs;
+for m
+
+W in ipairs(O.secs) do
+    W.fold_toggle = O.toggle_fold;
+end;
+Z.MouseButton1Click:Connect(O.toggle_fold);
+w[11][6][w[11][5]](O.secs[1], R, x);
+m(1, false);
+return table.unpack(O.secs);
+end;
+table.insert(V, E);
+return E;
+end;
+end;
+end
+
+Q in w(m:xI(Z)) do
+    if Q:IsA("TextLabel") or Q:IsA("TextButton") or Q:IsA("TextBox") then
+        E = Q.FontFace;
+        if W[E.Family] then
+            if v[Q] == nil then
+                v[Q] = E.Weight.Value >= 600;
+            end;
+            Q.FontFace = o(v[Q]);
+        end;
+    end;
+end;
+end;
+end;
+end
+
+math.clamp((Q - 0.45) / 0.55, 0, 1);
+G.root.Visible = o;
+if o then
+    G.root.Position = UDim2.fromOffset(w.X, w.Y);
+    G.root.Rotation = (G.style == "Plus" and 0 or 45) + (G.head and 22 or 12) * (1- t(math.clamp(Q / 0.45, 0, 1)));
+    for w
+
+if G then
+    z == 1
+else
+    z == D;
+    r.Visible = A;
+end;
+M.body.Position = Y();
+F();
+j(k);
+if M.refit then
+    task.defer(M.refit);
+end;
+if s.on_change then
+    if B ~= D then
+        task.defer(s.on_change, D, t[D]);
+    end;
+end;
+end;
+l = ipairs;
+for D
+
+[16175] = function (m, m, m, m)
+    return function (m)
+        local w = m[1];
+        return function ()
+            local m = w.Character;
+            local w = m and (m:FindFirstChild("HumanoidRootPart"));
+            return w and w:IsA("BasePart") and w or nil;
+        end;
+    end;
+end
+
+[2011] = function (m, m)
+    return function (m, m, m)
+        local w = m[1];
+        return function ()
+            local m = w.Character;
+            local w = m and (m:FindFirstChild("HumanoidRootPart"));
+            return w and w:IsA("BasePart") and w or nil;
+        end;
+    end;
+end
+
+1 do
+    W = R[m];
+    if W.CanCollide then
+        V[W] = true;
+        W.CanCollide = false;
+    end;
+end;
+w = t();
+W = w and w.AssemblyLinearVelocity;
+if W then
+    if W.Magnitude > 85 then
+        w.AssemblyLinearVelocity = W.Unit * 85;
+    end;
+end;
+end;
+end;
+end
+
+[2770] = function (m, m, m)
+    return function (m, m, m)
+        return function ()
+            local m = workspace.CurrentCamera;
+            local w = m and m.CFrame.LookVector or Vector3.new(0, 0, - 1);
+            return math.atan2(- w.X, - w.Z);
+        end;
+    end;
+end
+
+{};
+D.Position = UDim2.new((O.active - 1) / d, 3, 0, 3);
+B(m, D, k);
+end;
+local function m(D, k)
+local M = O.secs[D];
+if not (M) then
+    return;
+end;
+local B = O.active;
+O.active = D;
+M = if G then O.secs[1] else M;
+for z
+
+[5365] = function (m, m)
+    return function (m)
+        return function (m, w, W)
+            if m.mode == "Rainbow" then
+                return Color3.fromHSV((W * m.speed * 0.25+ w * 0.35) % 1, 0.85, 1);
+            elseif m.mode == "Pulse" then
+                local E
+
+R();
+local Q = if Z then not Z else V:IsKeyDown(Enum.KeyCode.Space);
+Z = E and (w.auto or w.bhop and Q);
+if Z then
+    if w.bhop then
+        if Q then
+            local R = t.AssemblyLinearVelocity;
+            local V
+
+t in R(m:xI(V)) do
+    if t:IsA("GuiObject") then
+        if t ~= E then
+            if t.Position.Y.Offset > E.Position.Y.Offset then
+                t.Position = t.Position + UDim2.fromOffset(0, Z);
+            end;
+        end;
+    end;
+end;
+V
+
+Q in ipairs(V.frame:GetChildren()) do
+    if Q:IsA("ScrollingFrame") then
+        Q.CanvasPosition = Vector2.new();
+    end;
+end;
+if R[6][R[5]].instant or W == "None" then
+    V.frame.Position
+
+[13015] = function (m, m, m, m)
+    return function (m, m, m)
+        local w = m[1];
+        local W = m[2];
+        return function ()
+            local m = w.humanoid(W.Character);
+            return m ~= nil and m.Health > 0;
+        end;
+    end;
+end
+
+G in W(m:xI(V)) do
+    E = G ~= Z and G.Character and G.Character:FindFirstChild("Head");
+    if E then
+        if E:IsA("BasePart") then
+            x = (E.Position - w).Magnitude;
+            if x < t then
+                t
+
+(tonumber(w:GetAttribute("Damage")) or 0) * math.max(tonumber(w:GetAttribute("ProjectileCount")) or 1, 1);
+return W ~= nil and E > 0 and W.Health <= E;
+end;
+end;
+end
+
+E = Q(w, Z.buildRange);
+if W then
+    if E > 12 then
+        s = R.Character:FindFirstChildOfClass("Tool");
+        if s and s:GetAttribute("Constructor") == "Hammer" then
+            local E
+
+0.5+0.5 * math.sin(W * m.speed * 3);
+return E:Lerp(Z, Q);
+elseif m.mode == "Gradient" then
+if m.speed <= 0 then
+    return m.c1:Lerp(m.c2, w);
+end;
+local E
+
+V / 2;
+R = Vector3.new(math.max(math.abs(W.X) - t.X, 0), math.max(math.abs(W.Y) - t.Y, 0), math.max(math.abs(W.Z) - t.Z, 0)).Magnitude;
+if R < Z then
+    Z
+
+{};
+l.TextColor3 = w[7][6][w[7][5]].title;
+d(Q, l, 0.1);
+end;
+end;
+K.MouseEnter:Connect(t);
+local function t()
+if O.active ~= D then
+local d
+
+- 1 do
+    local G = w[o];
+    local s = W - G.born;
+    if s >= G.dur then
+        if G.root then
+            G.root:Destroy();
+        end;
+        table.remove(w, o);
+    else
+        local w
+
+x[2];
+if typeof(w) == "Vector3" and typeof(t) == "Vector3" and not W.ownShot(w) and (t - V.Position).Magnitude < 12 then
+    local W
+
+[9987] = function (m, m, m)
+    return function (m)
+        return function ()
+            return workspace:FindFirstChild("Zombies");
+        end;
+    end;
+end
+
+[13769] = function (m, m)
+    return function ()
+        return function (m)
+            return m and (m:GetAttribute("Constructor"));
+        end;
+    end;
+end
+
+j;
+else
+F = Q;
+end;
+else
+F = Q;
+end;
+local o = O and O.WorldPosition or (x.eye() or Vector3.new(0.0, 0.0, 0.0));
+O = F - o;
+v.at
+
+o;
+if G.onTarget then
+    if G.part then
+        if G.part.Parent then
+            G.pos = G.part.Position;
+        end;
+    end;
+    local v
+
+O in Y(W:GetChildren()) do
+    if O:IsA("TextButton") then
+        O:Destroy();
+    end;
+end;
+E[6][E[5]] = {};
+local O
+
+R = ...;
+if E == "Fire" and typeof(Z) == "Instance" and typeof(Q) == "Vector3" then
+    local O = t(W);
+    local t
+
+Q in E(m:xI(Z)) do
+    if Q:IsA("BasePart") then
+        R[#R + 1] = Q;
+    end;
+end;
+end;
+w = #R;
+for m = 1
+
+E = x(R.Position);
+if E then
+    if o(R) then
+        Z = (m - s).Magnitude;
+        if Z < w then
+            w
+
+m = Q(x.Position);
+local Q = m and (Z - E).Magnitude or 1 / 0;
+if Q < V then
+    V
+
+true;
+end;
+if not (G.root) then
+local v = Instance.new("Frame");
+v.Name
+
+s[6][s[5]];
+local Z = m[69](E:GetDescendants());
+for Q
+
+1 do
+    local d = Instance.new("Frame");
+    d.AnchorPoint
+
